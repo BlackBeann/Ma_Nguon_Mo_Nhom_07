@@ -67,15 +67,14 @@ export const getAllHomestays = async (queryParams) => {
 // (Sau này bạn sẽ thêm các hàm khác như getHomestayById, createHomestay, ...)
 
 /**
- * Lấy một homestay bằng ID
+ * Lấy một homestay đang công khai bằng ID
  */
 export const getHomestayById = async (homestayId) => {
-  // Dùng 'findUnique' để tìm bản ghi duy nhất dựa vào 'MaHomestay'
-  // 'hOMESTAY' là tên được Prisma tự động tạo
-  const homestay = await prisma.hOMESTAY.findUnique({
+  const homestay = await prisma.hOMESTAY.findFirst({
     where: {
-      // 'MaHomestay' phải khớp với tên trường trong schema của bạn
-      MaHomestay: homestayId, 
+      MaHomestay: homestayId,
+      isActive: true,
+      TrangThaiDuyet: 'DaDuyet',
     },
     // --- BẮT ĐẦU CẬP NHẬT ---
     // 'include' sẽ tự động JOIN các bảng liên quan
@@ -131,8 +130,8 @@ export const getHomestayById = async (homestayId) => {
 
 export const addFavorite = async (userId, homestayId) => {
   // 1. Kiểm tra xem homestay có tồn tại không
-  const homestayExists = await prisma.hOMESTAY.findUnique({
-    where: { MaHomestay: homestayId },
+  const homestayExists = await prisma.hOMESTAY.findFirst({
+    where: { MaHomestay: homestayId, isActive: true, TrangThaiDuyet: 'DaDuyet' },
   });
 
   if (!homestayExists) {
@@ -200,8 +199,8 @@ export const removeFavorite = async (userId, homestayId) => {
 
 export const createReview = async (userId, homestayId, reviewData) => {
   // 1. Kiểm tra homestay
-  const homestayExists = await prisma.hOMESTAY.findUnique({
-    where: { MaHomestay: homestayId },
+  const homestayExists = await prisma.hOMESTAY.findFirst({
+    where: { MaHomestay: homestayId, isActive: true, TrangThaiDuyet: 'DaDuyet' },
   });
 
   if (!homestayExists) {
@@ -452,6 +451,16 @@ export const deleteHomestay = async (homestayId, ownerId) => {
   // 2. (Quan trọng) Kiểm tra quyền sở hữu
   if (homestay.MaChu !== ownerId) {
     throw new Error('Không có quyền xóa homestay này'); // Lỗi 403
+  }
+
+  const pendingRequest = await prisma.hOMESTAY_YEU_CAU_DUYET.findFirst({
+    where: { MaHomestay: homestayId, TrangThai: 'ChoDuyet' },
+    select: { MaYeuCau: true },
+  });
+  if (pendingRequest) {
+    const error = new Error('Homestay đang có yêu cầu chờ duyệt. Hãy chờ quản trị viên xử lý trước khi lưu trữ.');
+    error.statusCode = 409;
+    throw error;
   }
 
   // 3. Xóa homestay dạng soft-delete (vô hiệu hóa) để bảo tồn lịch sử booking và doanh thu

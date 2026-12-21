@@ -264,6 +264,8 @@ export const deleteHomestay = async (req, res) => {
       res.status(404).json({ message: error.message }); // 404 Not Found
     } else if (error.message === 'Không có quyền xóa homestay này') {
       res.status(403).json({ message: error.message }); // 403 Forbidden
+    } else if (error.statusCode === 409) {
+      res.status(409).json({ message: error.message });
     } else {
       res.status(500).json({ message: 'Lỗi máy chủ.' });
     }

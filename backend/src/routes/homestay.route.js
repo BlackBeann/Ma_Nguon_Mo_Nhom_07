@@ -3,7 +3,6 @@ import express from 'express';
 import * as homestayController from '../controllers/homestay.controller.js';
 import { protect } from '../middlewares/auth.middleware.js';
 import { protectOwner } from '../middlewares/owner.middleware.js';
-import upload from '../middlewares/upload.middleware.js';
 
 const router = express.Router();
 
@@ -12,11 +11,8 @@ router.get('/', homestayController.getAllHomestays);
 router.get('/:id/availability', homestayController.getHomestayAvailability);
 router.get('/:id', homestayController.getHomestayById);
 
-// --- Owner Routes (Dành cho CHU_HOMESTAY) ---
-router.post('/', protectOwner, homestayController.createHomestay);
-router.put('/:id', protectOwner, homestayController.updateHomestay);
+// --- Owner Routes (nội dung mới/chỉnh sửa phải đi qua hàng chờ duyệt) ---
 router.delete('/:id', protectOwner, homestayController.deleteHomestay);
-router.post('/:id/images',protectOwner,upload.array('images', 10), homestayController.uploadImages);
 
 // --- User Routes (Dành cho NGUOI_DUNG) ---
 // Thêm homestay vào yêu thích (yêu cầu đăng nhập)

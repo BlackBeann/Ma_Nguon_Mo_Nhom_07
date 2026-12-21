@@ -34,11 +34,15 @@ export const protectAdmin = async (req, res, next) => {
       req.owner = admin; // Vẫn lưu là req.owner cho nhất quán
       next();
     } catch (error) {
-      res.status(401).json({ message: 'Token không hợp lệ.' });
+      if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError' || error.name === 'NotBeforeError') {
+        return res.status(401).json({ message: 'Token không hợp lệ.' });
+      }
+      console.error('Lỗi khi xác thực quyền admin:', error);
+      return res.status(500).json({ message: 'Lỗi máy chủ khi xác thực quyền admin.' });
     }
   }
 
   if (!token) {
-    res.status(401).json({ message: 'Không tìm thấy token.' });
+    return res.status(401).json({ message: 'Không tìm thấy token.' });
   }
 };

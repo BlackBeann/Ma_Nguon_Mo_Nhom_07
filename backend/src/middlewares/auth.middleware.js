@@ -44,13 +44,16 @@ export const protect = async (req, res, next) => {
       // Đi tiếp đến controller
       next();
     } catch (error) {
-      console.error(error);
-      res.status(401).json({ message: 'Token không hợp lệ hoặc đã hết hạn.' });
+      if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError' || error.name === 'NotBeforeError') {
+        return res.status(401).json({ message: 'Token không hợp lệ hoặc đã hết hạn.' });
+      }
+      console.error('Lỗi khi xác thực người dùng:', error);
+      return res.status(500).json({ message: 'Lỗi máy chủ khi xác thực người dùng.' });
     }
   }
 
   if (!token) {
-    res.status(401).json({ message: 'Không tìm thấy token, yêu cầu bị từ chối.' });
+    return res.status(401).json({ message: 'Không tìm thấy token, yêu cầu bị từ chối.' });
   }
 };
 

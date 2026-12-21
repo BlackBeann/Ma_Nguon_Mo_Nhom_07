@@ -36,6 +36,8 @@ model CHU_HOMESTAY {
 
   DOANH_THU       DOANH_THU[]
   HOMESTAY        HOMESTAY[]
+  YEU_CAU_HOMESTAY_GUI HOMESTAY_YEU_CAU_DUYET[] @relation("HOMESTAY_YEU_CAU_CHU")
+  YEU_CAU_HOMESTAY_XU_LY HOMESTAY_YEU_CAU_DUYET[] @relation("HOMESTAY_YEU_CAU_ADMIN")
   PHIEU_KHIEU_NAI PHIEU_KHIEU_NAI[]
   XU_LY_KHIEU_NAI XU_LY_KHIEU_NAI[]
 }
@@ -134,12 +136,36 @@ model HOMESTAY {
   CHI_TIET_DAT_PHONG CHI_TIET_DAT_PHONG[]
   DANH_GIA           DANH_GIA[]
   HINH_ANH           HINH_ANH[]
+  YEU_CAU_DUYET      HOMESTAY_YEU_CAU_DUYET[]
 
   CHU_HOMESTAY CHU_HOMESTAY @relation(fields: [MaChu], references: [MaChu], onDelete: Cascade)
 
   YEU_THICH YEU_THICH[]
 
   @@index([MaChu])
+}
+
+model HOMESTAY_YEU_CAU_DUYET {
+  MaYeuCau      Int                              @id @default(autoincrement())
+  MaHomestay    Int?
+  MaChu         Int
+  MaAdmin       Int?
+  LoaiYeuCau    HOMESTAY_YEU_CAU_LOAI           @default(TaoMoi)
+  DuLieuDeXuat  Json
+  HinhAnhDeXuat Json                             @default("[]")
+  CheDoAnh      HOMESTAY_YEU_CAU_CHE_DO_ANH     @default(GiuNguyen)
+  TrangThai     HOMESTAY_YEU_CAU_TRANG_THAI     @default(ChoDuyet)
+  LyDoTuChoi    String?                          @db.Text
+  created_at    DateTime                         @default(now()) @db.Timestamp(0)
+  reviewed_at   DateTime?                        @db.Timestamp(0)
+
+  HOMESTAY      HOMESTAY?      @relation(fields: [MaHomestay], references: [MaHomestay], onDelete: SetNull)
+  CHU_GUI       CHU_HOMESTAY   @relation("HOMESTAY_YEU_CAU_CHU", fields: [MaChu], references: [MaChu], onDelete: Cascade)
+  QUAN_TRI_VIEN CHU_HOMESTAY?  @relation("HOMESTAY_YEU_CAU_ADMIN", fields: [MaAdmin], references: [MaChu], onDelete: SetNull)
+
+  @@index([MaChu, created_at])
+  @@index([MaHomestay, TrangThai])
+  @@index([TrangThai, created_at])
 }
 
 model KHIEU_NAI {
@@ -235,6 +261,23 @@ enum DAT_PHONG_TrangThaiThanhToan {
 }
 
 enum HOMESTAY_TrangThaiDuyet {
+  ChoDuyet
+  DaDuyet
+  TuChoi
+}
+
+enum HOMESTAY_YEU_CAU_LOAI {
+  TaoMoi
+  CapNhat
+}
+
+enum HOMESTAY_YEU_CAU_CHE_DO_ANH {
+  GiuNguyen
+  Them
+  ThayThe
+}
+
+enum HOMESTAY_YEU_CAU_TRANG_THAI {
   ChoDuyet
   DaDuyet
   TuChoi

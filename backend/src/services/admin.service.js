@@ -198,6 +198,16 @@ export const deleteHomestay = async (homestayId) => {
     throw new Error('Không tìm thấy homestay');
   }
 
+  const pendingRequest = await prisma.hOMESTAY_YEU_CAU_DUYET.findFirst({
+    where: { MaHomestay: homestayId, TrangThai: 'ChoDuyet' },
+    select: { MaYeuCau: true },
+  });
+  if (pendingRequest) {
+    const error = new Error('Không thể xóa homestay khi đang có yêu cầu chờ kiểm duyệt.');
+    error.statusCode = 409;
+    throw error;
+  }
+
   // 2. Xóa homestay (Admin không cần kiểm tra quyền sở hữu)
   await prisma.hOMESTAY.delete({
     where: { MaHomestay: homestayId },

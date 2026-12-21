@@ -1,5 +1,11 @@
 // src/controllers/owner.controller.js
 import * as ownerService from '../services/owner.service.js';
+import * as homestayReviewService from '../services/homestay-review.service.js';
+import { unlink } from 'node:fs/promises';
+
+const removeUploadedFiles = async (files = []) => {
+  await Promise.all(files.map((file) => unlink(file.path).catch(() => {})));
+};
 
 /**
  * Controller để đăng ký Chủ Homestay
@@ -105,6 +111,65 @@ export const getMyHomestays = async (req, res) => {
     });
   } catch (error) {
     res.status(500).json({ message: 'Lỗi máy chủ.' });
+  }
+};
+
+/** Danh sách các phiên bản homestay chủ nhà đã gửi để duyệt. */
+export const getMyHomestayRequests = async (req, res) => {
+  try {
+    const requests = await homestayReviewService.getOwnerHomestayRequests(req.owner.MaChu);
+    res.status(200).json({
+      message: 'Lấy danh sách yêu cầu duyệt homestay thành công.',
+      data: requests,
+    });
+  } catch (error) {
+    console.error('getMyHomestayRequests error:', error);
+    res.status(500).json({ message: 'Không thể tải yêu cầu duyệt homestay.' });
+  }
+};
+
+/** Gửi homestay mới hoặc bản chỉnh sửa/ảnh mới vào hàng chờ kiểm duyệt. */
+export const submitHomestayForReview = async (req, res) => {
+  try {
+    const request = await homestayReviewService.createOwnerHomestayRequest(
+      req.body,
+      req.files || [],
+      req.owner.MaChu
+    );
+    res.status(201).json({
+      message: 'Đã gửi homestay đến quản trị viên để kiểm duyệt.',
+      data: request,
+    });
+  } catch (error) {
+    await removeUploadedFiles(req.files || []);
+    const status = error.statusCode || 500;
+    if (status === 500) console.error('submitHomestayForReview error:', error);
+    res.status(status).json({ message: error.message || 'Không thể gửi yêu cầu kiểm duyệt.' });
+  }
+};
+
+/** Xóa yêu cầu bị từ chối của chủ nhà; homestay đã duyệt vẫn được giữ nguyên. */
+export const deleteRejectedHomestayRequest = async (req, res) => {
+  try {
+    const requestId = Number(req.params.id);
+    if (!Number.isInteger(requestId) || requestId <= 0) {
+      return res.status(400).json({ message: 'Mã yêu cầu duyệt không hợp lệ.' });
+    }
+
+    const result = await homestayReviewService.deleteRejectedHomestayRequest(
+      requestId,
+      req.owner.MaChu
+    );
+    res.status(200).json({
+      message: result.archivedHomestay
+        ? 'Đã xóa homestay bị từ chối.'
+        : 'Đã xóa yêu cầu bị từ chối.',
+      data: result,
+    });
+  } catch (error) {
+    const status = error.statusCode || 500;
+    if (status === 500) console.error('deleteRejectedHomestayRequest error:', error);
+    res.status(status).json({ message: error.message || 'Không thể xóa yêu cầu bị từ chối.' });
   }
 };
 

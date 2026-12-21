@@ -2,6 +2,7 @@
 import express from 'express';
 import * as ownerController from '../controllers/owner.controller.js';
 import { protectOwner } from '../middlewares/owner.middleware.js';
+import upload from '../middlewares/upload.middleware.js';
 
 
 const router = express.Router();
@@ -15,6 +16,9 @@ router.post('/reset-password', ownerController.resetPassword);
 // router.post('/login', ownerController.login);
 // --- Quản lý Homestay (Cần đăng nhập) ---
 router.get('/me/homestays', protectOwner, ownerController.getMyHomestays);
+router.get('/me/homestay-requests', protectOwner, ownerController.getMyHomestayRequests);
+router.post('/me/homestay-requests', protectOwner, upload.array('images', 10), ownerController.submitHomestayForReview);
+router.delete('/me/homestay-requests/:id', protectOwner, ownerController.deleteRejectedHomestayRequest);
 router.get('/me/bookings', protectOwner, ownerController.getMyBookings);
 router.get('/me/complaints', protectOwner, ownerController.getMyComplaints);
 router.get('/me/dashboard-stats', protectOwner, ownerController.getDashboardStats);

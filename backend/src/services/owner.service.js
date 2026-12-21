@@ -167,6 +167,8 @@ export const getMyHomestays = async (ownerId) => {
   const homestays = await prisma.hOMESTAY.findMany({
     where: {
       MaChu: ownerId,
+      isActive: true,
+      TrangThaiDuyet: 'DaDuyet',
     },
     // Lấy kèm các thông tin liên quan
     include: {

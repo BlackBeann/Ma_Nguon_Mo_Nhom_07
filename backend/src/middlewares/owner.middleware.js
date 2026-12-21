@@ -40,11 +40,15 @@ export const protectOwner = async (req, res, next) => {
       req.owner = currentOwner;
       next();
     } catch (error) {
-      res.status(401).json({ message: 'Token không hợp lệ hoặc đã hết hạn.' });
+      if (error.name === 'JsonWebTokenError' || error.name === 'TokenExpiredError' || error.name === 'NotBeforeError') {
+        return res.status(401).json({ message: 'Token không hợp lệ hoặc đã hết hạn.' });
+      }
+      console.error('Lỗi khi xác thực chủ homestay:', error);
+      return res.status(500).json({ message: 'Lỗi máy chủ khi xác thực chủ homestay.' });
     }
   }
 
   if (!token) {
-    res.status(401).json({ message: 'Không tìm thấy token, yêu cầu bị từ chối.' });
+    return res.status(401).json({ message: 'Không tìm thấy token, yêu cầu bị từ chối.' });
   }
 };
