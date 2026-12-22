@@ -125,7 +125,7 @@ export default function OwnerCalendarPage() {
               borderRadius: '8px',
               border: '1px solid #E8E2D7',
               backgroundColor: '#FFFFFF',
-              color: '#1C3B2B',
+              color: '#0284C7',
               fontWeight: 700,
               fontSize: '0.9rem',
               outline: 'none'
@@ -151,8 +151,8 @@ export default function OwnerCalendarPage() {
         </div>
       ) : homestays.length === 0 ? (
         <div className="data-table-card" style={{ padding: '3.5rem 2rem', textAlign: 'center' }}>
-          <h3 style={{ color: '#1C3B2B' }}>Bạn chưa có Homestay nào</h3>
-          <p style={{ color: '#5C6861' }}>Vui lòng tạo homestay trước để xem lịch phòng trống.</p>
+          <h3 style={{ color: '#0284C7' }}>Bạn chưa có Khách sạn nào</h3>
+          <p style={{ color: '#5C6861' }}>Vui lòng tạo khách sạn trước để xem lịch phòng trống.</p>
         </div>
       ) : (
         <>
@@ -170,8 +170,8 @@ export default function OwnerCalendarPage() {
                 <Home size={22} />
               </div>
               <div className="stat-widget-content">
-                <span className="stat-widget-label">Đang xem Homestay</span>
-                <span style={{ fontSize: '1rem', fontWeight: 800, color: '#1C3B2B', marginTop: '0.2rem' }}>
+                <span className="stat-widget-label">Đang xem Khách sạn</span>
+                <span style={{ fontSize: '1rem', fontWeight: 800, color: '#0284C7', marginTop: '0.2rem' }}>
                   {currentHomestay?.TenHomestay}
                 </span>
               </div>
@@ -221,7 +221,7 @@ export default function OwnerCalendarPage() {
               borderRadius: '16px',
               border: '1px solid #E8E2D7',
               padding: '1.75rem',
-              boxShadow: '0 2px 10px rgba(28, 59, 43, 0.04)'
+              boxShadow: '0 2px 10px rgba(2, 132, 199, 0.04)'
             }}
           >
             {/* Calendar Controls */}
@@ -240,9 +240,9 @@ export default function OwnerCalendarPage() {
                   }}
                   title="Tháng trước"
                 >
-                  <ChevronLeft size={18} color="#1C3B2B" />
+                  <ChevronLeft size={18} color="#0284C7" />
                 </button>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#1C3B2B', margin: 0 }}>
+                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0284C7', margin: 0 }}>
                   {monthNames[month]} năm {year}
                 </h3>
                 <button
@@ -258,7 +258,7 @@ export default function OwnerCalendarPage() {
                   }}
                   title="Tháng sau"
                 >
-                  <ChevronRight size={18} color="#1C3B2B" />
+                  <ChevronRight size={18} color="#0284C7" />
                 </button>
               </div>
 

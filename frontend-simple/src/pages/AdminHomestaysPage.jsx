@@ -38,7 +38,7 @@ export default function AdminHomestaysPage() {
       setReviewRequests(requestResponse.data.data || []);
     } catch (err) {
       console.error(err);
-      toast.error('Không thể tải danh sách Homestay.');
+      toast.error('Không thể tải danh sách Khách sạn.');
     } finally {
       setLoading(false);
     }
@@ -49,7 +49,7 @@ export default function AdminHomestaysPage() {
   }, [fetchHomestays]);
 
   const handleApproveRequest = async (requestId) => {
-    if (!window.confirm(`Duyệt yêu cầu #${requestId}? Nội dung và ảnh đề xuất sẽ được áp dụng cho bản homestay công khai.`)) return;
+    if (!window.confirm(`Duyệt yêu cầu #${requestId}? Nội dung và ảnh đề xuất sẽ được áp dụng cho bản khách sạn công khai.`)) return;
     setProcessingRequestId(requestId);
     try {
       await axios.put(`${ADMIN_API_URL}/homestay-review-requests/${requestId}/approve`, {}, {
@@ -84,7 +84,7 @@ export default function AdminHomestaysPage() {
   };
 
   const handleDeleteHomestay = async (homestayId) => {
-    if (!window.confirm(`CẢNH BÁO: Bạn có chắc chắn muốn xóa vĩnh viễn Homestay #${homestayId}? Hành động này không thể hoàn tác.`)) {
+    if (!window.confirm(`CẢNH BÁO: Bạn có chắc chắn muốn xóa vĩnh viễn Khách sạn #${homestayId}? Hành động này không thể hoàn tác.`)) {
       return;
     }
 
@@ -92,11 +92,11 @@ export default function AdminHomestaysPage() {
       await axios.delete(`${ADMIN_API_URL}/homestays/${homestayId}`, {
         headers: { Authorization: `Bearer ${token}` }
       });
-      toast.success('Đã xóa homestay thành công.');
+      toast.success('Đã xóa khách sạn thành công.');
       setHomestays((prev) => prev.filter((h) => h.MaHomestay !== homestayId));
     } catch (err) {
       console.error(err);
-      toast.error(err.response?.data?.message || 'Xóa homestay thất bại.');
+      toast.error(err.response?.data?.message || 'Xóa khách sạn thất bại.');
     }
   };
 
@@ -115,8 +115,8 @@ export default function AdminHomestaysPage() {
 
   return (
     <AdminLayout
-      title="Duyệt & Quản Lý Homestay"
-      subtitle="Duyệt bản nội dung và ảnh đề xuất trước khi thay đổi homestay khách đang xem"
+      title="Duyệt & Quản Lý Khách sạn"
+      subtitle="Duyệt bản nội dung và ảnh đề xuất trước khi thay đổi khách sạn khách đang xem"
       actions={
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <select
@@ -174,9 +174,9 @@ export default function AdminHomestaysPage() {
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', flexWrap: 'wrap' }}>
-                          <h4 style={{ margin: 0, color: '#0F172A', fontSize: '1.05rem' }}>{data.tenHomestay || 'Homestay mới'}</h4>
+                          <h4 style={{ margin: 0, color: '#0F172A', fontSize: '1.05rem' }}>{data.tenHomestay || 'Khách sạn mới'}</h4>
                           <span className="status-pill warning">Chờ duyệt</span>
-                          <span style={{ color: '#64748B', fontSize: '0.82rem' }}>#{request.MaYeuCau} · {request.LoaiYeuCau === 'TaoMoi' ? 'Tạo mới' : `Cập nhật homestay #${request.MaHomestay}`}</span>
+                          <span style={{ color: '#64748B', fontSize: '0.82rem' }}>#{request.MaYeuCau} · {request.LoaiYeuCau === 'TaoMoi' ? 'Tạo mới' : `Cập nhật khách sạn #${request.MaHomestay}`}</span>
                         </div>
                         <div style={{ marginTop: '0.35rem', color: '#475569', fontSize: '0.9rem' }}>
                           Chủ nhà: <strong>{request.CHU_GUI?.HoTen || 'Không rõ'}</strong> ({request.CHU_GUI?.Email || '—'})
@@ -229,7 +229,7 @@ export default function AdminHomestaysPage() {
 
       <div className="data-table-card">
         <div className="data-table-header">
-          <h3 className="data-table-title">Quản lý homestay đã tạo · Hiển thị {filteredHomestays.length} / {homestays.length}</h3>
+          <h3 className="data-table-title">Quản lý khách sạn đã tạo · Hiển thị {filteredHomestays.length} / {homestays.length}</h3>
         </div>
 
         <div style={{ overflowX: 'auto' }}>
@@ -237,7 +237,7 @@ export default function AdminHomestaysPage() {
             <thead>
               <tr>
                 <th>Ảnh</th>
-                <th>Tên Homestay</th>
+                <th>Tên Khách sạn</th>
                 <th>Địa điểm</th>
                 <th>Giá / đêm</th>
                 <th>Sức chứa</th>
@@ -250,7 +250,7 @@ export default function AdminHomestaysPage() {
               {loading ? (
                 <tr>
                   <td colSpan="8" style={{ textAlign: 'center', padding: '2rem', color: '#94A3B8' }}>
-                    Đang tải danh sách homestay...
+                    Đang tải danh sách khách sạn...
                   </td>
                 </tr>
               ) : filteredHomestays.length > 0 ? (
@@ -321,7 +321,7 @@ export default function AdminHomestaysPage() {
               ) : (
                 <tr>
                   <td colSpan="8" style={{ textAlign: 'center', padding: '2rem', color: '#94A3B8' }}>
-                    Không có homestay nào phù hợp với bộ lọc.
+                    Không có khách sạn nào phù hợp với bộ lọc.
                   </td>
                 </tr>
               )}

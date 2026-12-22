@@ -14,7 +14,7 @@ const BOOKING_API_URL = 'http://localhost:3000/api/bookings'
 
 // Hàm trợ giúp để lấy URL ảnh (giống HomePage)
 const getImageUrl = (imagePath) => {
-  if (!imagePath) return 'https://placehold.co/600x400/eee/ccc?text=Homestay';
+  if (!imagePath) return 'https://placehold.co/600x400/eee/ccc?text=Khach-san';
   if (imagePath.startsWith('http')) return imagePath;
   return `http://localhost:3000/${imagePath}`;
 }
@@ -171,7 +171,7 @@ function MyBookingsPage() {
                     {booking.TrangThai !== 'DaHuy' && booking.TrangThaiThanhToan !== 'DaThanhToan' && (
                       <button
                         style={{
-                          backgroundColor: '#2d5a27',
+                          backgroundColor: '#0284c7',
                           color: '#ffffff',
                           border: 'none',
                           borderRadius: '6px',
@@ -190,9 +190,9 @@ function MyBookingsPage() {
                     {booking.TrangThaiThanhToan === 'DaThanhToan' && (
                       <button
                         style={{
-                          backgroundColor: '#f0fdf4',
+                          backgroundColor: '#e0f2fe',
                           color: '#15803d',
-                          border: '1px solid #bbf7d0',
+                          border: '1px solid #bae6fd',
                           borderRadius: '6px',
                           padding: '8px 12px',
                           fontWeight: '500',

@@ -110,7 +110,7 @@ export default function PaymentModal({ bookingId, onClose, onPaymentSuccess }) {
         {/* Header Modal */}
         <div style={styles.header}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#1b3b22' }}>
+            <h3 style={{ margin: 0, fontSize: '1.25rem', color: '#075985' }}>
               Thanh toán Đơn đặt phòng #{bookingId}
             </h3>
             <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: '#666' }}>
@@ -136,8 +136,8 @@ export default function PaymentModal({ bookingId, onClose, onPaymentSuccess }) {
             {/* Tóm tắt đơn đặt phòng */}
             <div style={styles.summaryCard}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
-                <Home size={18} color="#2d5a27" />
-                <strong style={{ fontSize: '1.05rem', color: '#1b3b22' }}>
+                <Home size={18} color="#0284c7" />
+                <strong style={{ fontSize: '1.05rem', color: '#075985' }}>
                   {payInfo.homestayName}
                 </strong>
               </div>
@@ -186,7 +186,7 @@ export default function PaymentModal({ bookingId, onClose, onPaymentSuccess }) {
                   Đơn đặt phòng đã được thanh toán!
                 </h4>
                 <p style={{ margin: 0, fontSize: '0.9rem', color: '#4b5563' }}>
-                  Phương thức: <strong>{payInfo.phuongThucThanhToan === 'ChuyenKhoanQR' ? 'Chuyển khoản QR mô phỏng' : 'Tiền mặt tại homestay'}</strong>
+                  Phương thức: <strong>{payInfo.phuongThucThanhToan === 'ChuyenKhoanQR' ? 'Chuyển khoản QR mô phỏng' : 'Tiền mặt tại khách sạn'}</strong>
                 </p>
                 {payInfo.ngayThanhToan && (
                   <p style={{ margin: '4px 0 0', fontSize: '0.85rem', color: '#6b7280' }}>
@@ -276,7 +276,7 @@ export default function PaymentModal({ bookingId, onClose, onPaymentSuccess }) {
                         </div>
                         <div style={styles.bankInfoRow}>
                           <span style={styles.bankLabel}>Số tài khoản:</span>
-                          <span style={{ ...styles.bankValue, fontFamily: 'monospace', fontWeight: 'bold', color: '#1b3b22' }}>
+                          <span style={{ ...styles.bankValue, fontFamily: 'monospace', fontWeight: 'bold', color: '#075985' }}>
                             {payInfo.demoBankInfo?.accountNumber}
                           </span>
                         </div>
@@ -332,15 +332,15 @@ export default function PaymentModal({ bookingId, onClose, onPaymentSuccess }) {
                 {selectedMethod === 'TienMat' && (
                   <div style={styles.cashContainer}>
                     <div style={{ textAlign: 'center', padding: '16px' }}>
-                      <Banknote size={48} color="#2d5a27" style={{ margin: '0 auto 12px' }} />
-                      <h4 style={{ margin: '0 0 8px', color: '#1b3b22' }}>
+                      <Banknote size={48} color="#0284c7" style={{ margin: '0 auto 12px' }} />
+                      <h4 style={{ margin: '0 0 8px', color: '#075985' }}>
                         Thanh toán tiền mặt khi nhận phòng (Check-in)
                       </h4>
                       <p style={{ margin: '0 auto 12px', fontSize: '0.92rem', color: '#4b5563', maxWidth: 440 }}>
-                        Bạn sẽ thanh toán số tiền <strong>{payInfo.soTien?.toLocaleString('vi-VN')} VNĐ</strong> trực tiếp cho Chủ homestay khi làm thủ tục check-in.
+                        Bạn sẽ thanh toán số tiền <strong>{payInfo.soTien?.toLocaleString('vi-VN')} VNĐ</strong> trực tiếp cho Chủ khách sạn khi làm thủ tục check-in.
                       </p>
                       <div style={{ background: '#fef3c7', padding: '10px 14px', borderRadius: 8, fontSize: '0.85rem', color: '#92400e', marginBottom: 16 }}>
-                        ⚠️ Lưu ý: Trạng thái ban đầu vẫn là <strong>Chưa thanh toán</strong>. Chỉ Chủ homestay hoặc Quản trị viên mới có quyền xác nhận thu tiền mặt sau khi bạn đến nơi.
+                        ⚠️ Lưu ý: Trạng thái ban đầu vẫn là <strong>Chưa thanh toán</strong>. Chỉ Chủ khách sạn hoặc Quản trị viên mới có quyền xác nhận thu tiền mặt sau khi bạn đến nơi.
                       </div>
                       {payInfo.phuongThucThanhToan === 'TienMat' ? (
                         <div style={{ background: '#ecfdf5', color: '#065f46', border: '1px solid #a7f3d0', padding: '12px 18px', borderRadius: 8, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 8, margin: '8px 0' }}>
@@ -510,8 +510,8 @@ const styles = {
   successBox: {
     marginTop: 18,
     padding: '24px',
-    backgroundColor: '#f0fdf4',
-    border: '1px solid #bbf7d0',
+    backgroundColor: '#e0f2fe',
+    border: '1px solid #bae6fd',
     borderRadius: '12px',
     textAlign: 'center',
   },
@@ -546,10 +546,10 @@ const styles = {
   },
   methodBtnActive: {
     padding: '12px',
-    border: '2px solid #2d5a27',
+    border: '2px solid #0284c7',
     borderRadius: '10px',
-    backgroundColor: '#f0fdf4',
-    color: '#1b3b22',
+    backgroundColor: '#e0f2fe',
+    color: '#075985',
     cursor: 'pointer',
     display: 'flex',
     alignItems: 'center',
@@ -613,7 +613,7 @@ const styles = {
     borderTop: '1px solid #e5e7eb',
   },
   btnSuccessSim: {
-    backgroundColor: '#16a34a',
+    backgroundColor: '#0284c7',
     color: '#ffffff',
     border: 'none',
     borderRadius: '8px',
@@ -646,7 +646,7 @@ const styles = {
     backgroundColor: '#fafafa',
   },
   btnConfirmCash: {
-    backgroundColor: '#2d5a27',
+    backgroundColor: '#0284c7',
     color: '#ffffff',
     border: 'none',
     borderRadius: '8px',

@@ -74,7 +74,7 @@ export default function OwnerProfilePage() {
   return (
     <OwnerLayout
       title="Hồ Sơ Tài Khoản Chủ Nhà"
-      subtitle="Quản lý thông tin liên hệ và giấy tờ định danh đối tác homestay"
+      subtitle="Quản lý thông tin liên hệ và giấy tờ định danh đối tác khách sạn"
       actions={
         <button onClick={fetchProfile} className="button-secondary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
           <RefreshCw size={15} />
@@ -94,7 +94,7 @@ export default function OwnerProfilePage() {
               borderRadius: '16px',
               border: '1px solid #E8E2D7',
               padding: '2rem',
-              boxShadow: '0 2px 10px rgba(28, 59, 43, 0.04)'
+              boxShadow: '0 2px 10px rgba(2, 132, 199, 0.04)'
             }}
           >
             {/* Header profile info */}
@@ -116,7 +116,7 @@ export default function OwnerProfilePage() {
                 {profile.HoTen ? profile.HoTen.charAt(0).toUpperCase() : 'H'}
               </div>
               <div>
-                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#1C3B2B', margin: 0 }}>
+                <h3 style={{ fontSize: '1.3rem', fontWeight: 800, color: '#0284C7', margin: 0 }}>
                   {profile.HoTen}
                 </h3>
                 <div style={{ fontSize: '0.9rem', color: '#5C6861', marginTop: '0.2rem' }}>
@@ -124,7 +124,7 @@ export default function OwnerProfilePage() {
                 </div>
                 <div style={{ marginTop: '0.4rem' }}>
                   <span className={`status-pill ${profile.Quyen === 'admin' ? 'info' : 'neutral'}`}>
-                    {profile.Quyen === 'admin' ? '⭐ Quản trị viên (Super Admin)' : '🏡 Chủ Homestay'}
+                    {profile.Quyen === 'admin' ? '⭐ Quản trị viên (Super Admin)' : '🏡 Chủ Khách sạn'}
                   </span>
                 </div>
               </div>
@@ -134,7 +134,7 @@ export default function OwnerProfilePage() {
             <form onSubmit={handleSubmit}>
               <div className="form-grid">
                 <div className="form-group">
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#1C3B2B', marginBottom: '0.4rem' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#0284C7', marginBottom: '0.4rem' }}>
                     <User size={15} /> Họ và tên *
                   </label>
                   <input
@@ -153,7 +153,7 @@ export default function OwnerProfilePage() {
                 </div>
 
                 <div className="form-group">
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#1C3B2B', marginBottom: '0.4rem' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#0284C7', marginBottom: '0.4rem' }}>
                     <Phone size={15} /> Số điện thoại liên hệ
                   </label>
                   <input
@@ -172,7 +172,7 @@ export default function OwnerProfilePage() {
                 </div>
 
                 <div className="form-group">
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#1C3B2B', marginBottom: '0.4rem' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#0284C7', marginBottom: '0.4rem' }}>
                     <CreditCard size={15} /> Số CCCD / CMND
                   </label>
                   <input
@@ -191,7 +191,7 @@ export default function OwnerProfilePage() {
                 </div>
 
                 <div className="form-group">
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#1C3B2B', marginBottom: '0.4rem' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#0284C7', marginBottom: '0.4rem' }}>
                     Email đăng ký (Cố định)
                   </label>
                   <input
@@ -212,7 +212,7 @@ export default function OwnerProfilePage() {
                 </div>
 
                 <div className="form-group full-span">
-                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#1C3B2B', marginBottom: '0.4rem' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontWeight: 600, color: '#0284C7', marginBottom: '0.4rem' }}>
                     <MapPin size={15} /> Địa chỉ liên hệ / Trụ sở
                   </label>
                   <input

@@ -55,7 +55,7 @@ function OwnerLoginPage() {
           window.location.href = '/admin/dashboard'
         }, 400)
       } else {
-        toast.success('Đăng nhập Chủ Homestay thành công!')
+        toast.success('Đăng nhập Chủ Khách sạn thành công!')
         setTimeout(() => {
           window.location.href = '/owner/dashboard'
         }, 400)
@@ -77,7 +77,7 @@ function OwnerLoginPage() {
         {error && <p className="error-message">{error}</p>}
 
         <div className="form-group">
-          <label htmlFor="email">Email (Chủ Homestay):</label>
+          <label htmlFor="email">Email (Chủ Khách sạn):</label>
           <input
             id="email"
             type="email"

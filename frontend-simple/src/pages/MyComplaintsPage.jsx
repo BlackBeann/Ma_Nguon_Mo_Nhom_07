@@ -73,7 +73,7 @@ function MyComplaintsPage() {
               {/* Hiển thị phản hồi của chủ/admin (nếu có) */}
               {complaint.XU_LY_KHIEU_NAI && complaint.XU_LY_KHIEU_NAI.length > 0 && (
                 <div className="complaint-response">
-                  <strong>Phản hồi từ Chủ Homestay:</strong>
+                  <strong>Phản hồi từ Chủ Khách sạn:</strong>
                   <p>{complaint.XU_LY_KHIEU_NAI[0].KetQua}</p>
                 </div>
               )}

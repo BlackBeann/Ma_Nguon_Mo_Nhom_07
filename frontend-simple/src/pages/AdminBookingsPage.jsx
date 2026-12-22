@@ -91,7 +91,7 @@ export default function AdminBookingsPage() {
             <Search size={16} color="#94A3B8" />
             <input
               type="text"
-              placeholder="Tìm mã đơn, tên khách, homestay..."
+              placeholder="Tìm mã đơn, tên khách, khách sạn..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -115,7 +115,7 @@ export default function AdminBookingsPage() {
               <tr>
                 <th>Mã Đơn</th>
                 <th>Khách hàng</th>
-                <th>Homestay</th>
+                <th>Khách sạn</th>
                 <th>Thời gian lưu trú</th>
                 <th>Tổng tiền</th>
                 <th>Thanh toán</th>
@@ -138,8 +138,8 @@ export default function AdminBookingsPage() {
                       <div style={{ fontWeight: 600 }}>{b.NGUOI_DUNG?.HoTen || 'N/A'}</div>
                       <div style={{ fontSize: '0.75rem', color: '#64748B' }}>{b.NGUOI_DUNG?.Email}</div>
                     </td>
-                    <td style={{ fontWeight: 600, color: '#1C3B2B' }}>
-                      {b.CHI_TIET_DAT_PHONG?.[0]?.HOMESTAY?.TenHomestay || 'Homestay'}
+                    <td style={{ fontWeight: 600, color: '#0284C7' }}>
+                      {b.CHI_TIET_DAT_PHONG?.[0]?.HOMESTAY?.TenHomestay || 'Khách sạn'}
                     </td>
                     <td>
                       <div style={{ fontSize: '0.85rem' }}>

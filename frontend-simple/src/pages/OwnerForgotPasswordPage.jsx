@@ -42,7 +42,7 @@ function OwnerForgotPasswordPage() {
         </p>
         
         <div className="form-group">
-          <label htmlFor="email">Email Chủ Homestay:</label>
+          <label htmlFor="email">Email Chủ Khách sạn:</label>
           <input
             id="email"
             type="email"

@@ -91,7 +91,7 @@ export default function AdminReviewsPage() {
             <Search size={16} color="#94A3B8" />
             <input
               type="text"
-              placeholder="Tìm theo khách, homestay, bình luận..."
+              placeholder="Tìm theo khách, khách sạn, bình luận..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -115,7 +115,7 @@ export default function AdminReviewsPage() {
               <tr>
                 <th>Mã</th>
                 <th>Khách hàng</th>
-                <th>Homestay</th>
+                <th>Khách sạn</th>
                 <th>Đánh giá sao</th>
                 <th>Nội dung bình luận</th>
                 <th>Thời gian</th>
@@ -137,8 +137,8 @@ export default function AdminReviewsPage() {
                       <div style={{ fontWeight: 600 }}>{r.NGUOI_DUNG?.HoTen || 'N/A'}</div>
                       <div style={{ fontSize: '0.75rem', color: '#64748B' }}>{r.NGUOI_DUNG?.Email}</div>
                     </td>
-                    <td style={{ fontWeight: 600, color: '#1C3B2B' }}>
-                      {r.HOMESTAY?.TenHomestay || 'Homestay'}
+                    <td style={{ fontWeight: 600, color: '#0284C7' }}>
+                      {r.HOMESTAY?.TenHomestay || 'Khách sạn'}
                     </td>
                     <td>
                       <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem', color: '#F59E0B' }}>

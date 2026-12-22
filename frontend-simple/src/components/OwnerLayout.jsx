@@ -40,7 +40,7 @@ export default function OwnerLayout({ title, subtitle, actions, children }) {
 
   const navItems = [
     { to: '/owner/dashboard', icon: LayoutDashboard, label: 'Bảng tổng quan' },
-    { to: '/owner/homestays', icon: Home, label: 'Homestay của tôi' },
+    { to: '/owner/homestays', icon: Home, label: 'Khách sạn của tôi' },
     { to: '/owner/calendar', icon: CalendarDays, label: 'Lịch phòng & Tình trạng' },
     { to: '/owner/bookings', icon: ClipboardList, label: 'Quản lý Đơn đặt' },
     { to: '/owner/transactions', icon: CreditCard, label: 'Lịch sử Giao dịch' },
@@ -90,7 +90,7 @@ export default function OwnerLayout({ title, subtitle, actions, children }) {
               {owner?.HoTen ? owner.HoTen.charAt(0).toUpperCase() : 'H'}
             </div>
             <div className="owner-user-info">
-              <span className="owner-user-name">{owner?.HoTen || 'Chủ Homestay'}</span>
+              <span className="owner-user-name">{owner?.HoTen || 'Chủ Khách sạn'}</span>
               <span className="owner-user-role">Host Đối tác</span>
             </div>
           </div>
@@ -106,7 +106,7 @@ export default function OwnerLayout({ title, subtitle, actions, children }) {
       <div className="owner-body-layout">
         {/* Sidebar */}
         <aside className={`owner-sidebar ${mobileMenuOpen ? 'open' : ''}`}>
-          <div className="owner-sidebar-section-title">QUẢN LÝ HOMESTAY</div>
+          <div className="owner-sidebar-section-title">QUẢN LÝ KHÁCH SẠN</div>
           <nav className="owner-sidebar-nav">
             {navItems.map((item) => {
               const Icon = item.icon;

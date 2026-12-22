@@ -48,7 +48,7 @@ function OwnerHeader() {
                   Thống kê
                 </Link>
                 <Link to="/owner/homestays" className="menu-item" onClick={() => setIsMenuOpen(false)}>
-                  Quản lý Homestay
+                  Quản lý Khách sạn
                 </Link>
                 <Link to="/owner/bookings" className="menu-item" onClick={() => setIsMenuOpen(false)}>
                   Quản lý Đơn đặt

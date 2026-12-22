@@ -43,10 +43,10 @@ export default function AdminLayout({ title, subtitle, actions, children }) {
     { to: '/admin/dashboard', icon: LayoutDashboard, label: 'Tổng quan hệ thống' },
     { to: '/admin/users', icon: Users, label: 'Quản lý Khách hàng' },
     { to: '/admin/owners', icon: Building2, label: 'Quản lý Chủ nhà' },
-    { to: '/admin/homestays', icon: Home, label: 'Duyệt & Homestay' },
+    { to: '/admin/homestays', icon: Home, label: 'Duyệt & Khách sạn' },
     { to: '/admin/bookings', icon: CalendarCheck, label: 'Đơn đặt phòng' },
     { to: '/admin/transactions', icon: CreditCard, label: 'Giao dịch thanh toán' },
-    { to: '/admin/reviews', icon: Star, label: 'Đánh giá homestay' },
+    { to: '/admin/reviews', icon: Star, label: 'Đánh giá khách sạn' },
     { to: '/admin/complaints', icon: AlertTriangle, label: 'Xử lý khiếu nại' },
   ];
 

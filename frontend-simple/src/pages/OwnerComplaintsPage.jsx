@@ -34,7 +34,7 @@ export default function OwnerComplaintsPage() {
 
   useEffect(() => {
     if (!token) {
-      toast.error('Bạn cần đăng nhập với tư cách Chủ Homestay.');
+      toast.error('Bạn cần đăng nhập với tư cách Chủ Khách sạn.');
       navigate('/owner/login');
       return;
     }
@@ -72,7 +72,7 @@ export default function OwnerComplaintsPage() {
   return (
     <OwnerLayout
       title="Khiếu Nại Từ Khách Hàng"
-      subtitle="Giải quyết các phản ánh và hỗ trợ khách hàng để nâng cao uy tín cho homestay"
+      subtitle="Giải quyết các phản ánh và hỗ trợ khách hàng để nâng cao uy tín cho khách sạn"
       actions={
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
           <select
@@ -105,8 +105,8 @@ export default function OwnerComplaintsPage() {
         </div>
       ) : filteredComplaints.length === 0 ? (
         <div className="data-table-card" style={{ padding: '3.5rem 2rem', textAlign: 'center' }}>
-          <h3 style={{ color: '#1C3B2B', marginBottom: '0.5rem' }}>Tuyệt vời! Không có khiếu nại nào</h3>
-          <p style={{ color: '#5C6861' }}>Chất lượng dịch vụ homestay của bạn đang được khách hàng hài lòng.</p>
+          <h3 style={{ color: '#0284C7', marginBottom: '0.5rem' }}>Tuyệt vời! Không có khiếu nại nào</h3>
+          <p style={{ color: '#5C6861' }}>Chất lượng dịch vụ khách sạn của bạn đang được khách hàng hài lòng.</p>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -118,13 +118,13 @@ export default function OwnerComplaintsPage() {
                 borderRadius: '16px',
                 border: '1px solid #E8E2D7',
                 padding: '1.5rem',
-                boxShadow: '0 2px 10px rgba(28, 59, 43, 0.04)'
+                boxShadow: '0 2px 10px rgba(2, 132, 199, 0.04)'
               }}
             >
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#1C3B2B' }}>
+                    <span style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0284C7' }}>
                       Khiếu nại #{c.MaKhieuNai}
                     </span>
                     <span style={{ fontSize: '0.88rem', color: '#5C6861' }}>
@@ -185,7 +185,7 @@ export default function OwnerComplaintsPage() {
 
               {c.TrangThai !== 'DaXuLy' && (
                 <div style={{ marginTop: '1rem', paddingTop: '1rem', borderTop: '1px solid #F0ECE4' }}>
-                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#1C3B2B', marginBottom: '0.5rem' }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', fontWeight: 600, color: '#0284C7', marginBottom: '0.5rem' }}>
                     Phản hồi giải quyết cho khách hàng:
                   </label>
                   <div style={{ display: 'flex', gap: '0.75rem' }}>

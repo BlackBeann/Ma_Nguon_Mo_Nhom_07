@@ -45,7 +45,7 @@ function CreateHomestayModal({ show, onClose, onHomestayCreated }) {
       await axios.post(REVIEW_API_URL, payload, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      toast.success('Đã gửi homestay và ảnh để quản trị viên kiểm duyệt.');
+      toast.success('Đã gửi khách sạn và ảnh để quản trị viên kiểm duyệt.');
       setFormData(emptyForm);
       setImages([]);
       onHomestayCreated();
@@ -60,14 +60,14 @@ function CreateHomestayModal({ show, onClose, onHomestayCreated }) {
   return (
     <div className="modal-overlay" onClick={handleClose}>
       <div className="modal-content" onClick={(event) => event.stopPropagation()}>
-        <h2>Gửi homestay mới để kiểm duyệt</h2>
+        <h2>Gửi khách sạn mới để kiểm duyệt</h2>
         <p style={{ color: '#5C6861', marginTop: '-0.5rem' }}>
-          Homestay và ảnh sẽ chỉ hiển thị với khách sau khi quản trị viên duyệt.
+          Khách sạn và ảnh sẽ chỉ hiển thị với khách sau khi quản trị viên duyệt.
         </p>
         <form onSubmit={handleSubmit}>
           <div className="form-grid">
             <div className="form-group full-span">
-              <label htmlFor="tenHomestay">Tên Homestay</label>
+              <label htmlFor="tenHomestay">Tên Khách sạn</label>
               <input type="text" id="tenHomestay" name="tenHomestay" value={formData.tenHomestay} onChange={handleChange} required maxLength={255} />
             </div>
             <div className="form-group">

@@ -35,7 +35,7 @@ export default function OwnerBookingsPage() {
 
   useEffect(() => {
     if (!token) {
-      toast.error('Bạn cần đăng nhập với tư cách Chủ Homestay.');
+      toast.error('Bạn cần đăng nhập với tư cách Chủ Khách sạn.');
       navigate('/owner/login');
       return;
     }
@@ -148,7 +148,7 @@ export default function OwnerBookingsPage() {
             <Search size={16} color="#94A3B8" />
             <input
               type="text"
-              placeholder="Tìm mã đơn, tên khách, homestay..."
+              placeholder="Tìm mã đơn, tên khách, khách sạn..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
             />
@@ -167,8 +167,8 @@ export default function OwnerBookingsPage() {
         </div>
       ) : filteredBookings.length === 0 ? (
         <div className="data-table-card" style={{ padding: '3.5rem 2rem', textAlign: 'center' }}>
-          <h3 style={{ color: '#1C3B2B', marginBottom: '0.5rem' }}>Không tìm thấy đơn đặt nào</h3>
-          <p style={{ color: '#5C6861' }}>Khi có khách đặt homestay của bạn, thông tin sẽ xuất hiện ngay tại đây.</p>
+          <h3 style={{ color: '#0284C7', marginBottom: '0.5rem' }}>Không tìm thấy đơn đặt nào</h3>
+          <p style={{ color: '#5C6861' }}>Khi có khách đặt khách sạn của bạn, thông tin sẽ xuất hiện ngay tại đây.</p>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
@@ -185,13 +185,13 @@ export default function OwnerBookingsPage() {
                   borderRadius: '16px',
                   border: '1px solid #E8E2D7',
                   padding: '1.5rem',
-                  boxShadow: '0 2px 10px rgba(28, 59, 43, 0.04)'
+                  boxShadow: '0 2px 10px rgba(2, 132, 199, 0.04)'
                 }}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                      <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#1C3B2B' }}>
+                      <span style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0284C7' }}>
                         {detail?.HOMESTAY?.TenHomestay || `Đơn #${b.MaDatPhong}`}
                       </span>
                       <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#5C6861' }}>
@@ -304,7 +304,7 @@ export default function OwnerBookingsPage() {
                       <button
                         onClick={() => handleUpdateStatus(b.MaDatPhong, 'DaHoanThanh')}
                         style={{
-                          backgroundColor: '#16a34a',
+                          backgroundColor: '#0284c7',
                           color: '#FFFFFF',
                           border: 'none',
                           borderRadius: '8px',

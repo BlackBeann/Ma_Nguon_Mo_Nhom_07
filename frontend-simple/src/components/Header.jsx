@@ -64,7 +64,7 @@ function Header() {
             <Trees size={22} className="brand-icon" />
           </div>
           <div className="brand-text-group">
-            <span className="brand-title">PTDA <span className="brand-accent">HOMESTAY</span></span>
+            <span className="brand-title">Hotelier</span>
             <span className="brand-tagline">Nghỉ dưỡng thiên nhiên</span>
           </div>
         </Link>
@@ -83,7 +83,7 @@ function Header() {
           </a>
           <a href="/#featured" className="nav-link">
             <Sparkles size={16} />
-            <span>Homestay nổi bật</span>
+            <span>Khách sạn nổi bật</span>
           </a>
           {user && (
             <Link 
@@ -198,7 +198,7 @@ function Header() {
               Khám phá điểm đến
             </a>
             <a href="/#featured" className="mobile-link" onClick={() => setIsMobileNavOpen(false)}>
-              Homestay nổi bật
+              Khách sạn nổi bật
             </a>
             <Link to="/owner/login" className="mobile-link" onClick={() => setIsMobileNavOpen(false)}>
               Kênh Chủ Nhà

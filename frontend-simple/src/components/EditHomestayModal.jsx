@@ -78,8 +78,8 @@ function EditHomestayModal({ homestay, requestToResubmit, onClose, onHomestayUpd
 
   if (!homestay && !requestToResubmit) return null;
   const title = requestToResubmit?.LoaiYeuCau === 'TaoMoi'
-    ? 'Gửi lại homestay bị từ chối'
-    : `Gửi bản cập nhật: ${homestay?.TenHomestay || source?.tenHomestay || 'Homestay'}`;
+    ? 'Gửi lại khách sạn bị từ chối'
+    : `Gửi bản cập nhật: ${homestay?.TenHomestay || source?.tenHomestay || 'Khách sạn'}`;
 
   return (
     <div className="modal-overlay" onClick={() => !loading && onClose()}>
@@ -100,7 +100,7 @@ function EditHomestayModal({ homestay, requestToResubmit, onClose, onHomestayUpd
         )}
         <form onSubmit={handleSubmit}>
           <div className="form-group">
-            <label htmlFor="edit-ten">Tên Homestay</label>
+            <label htmlFor="edit-ten">Tên Khách sạn</label>
             <input id="edit-ten" name="tenHomestay" value={form.tenHomestay} onChange={handleChange} required maxLength={255} />
           </div>
           <div className="form-group">

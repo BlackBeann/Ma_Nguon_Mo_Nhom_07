@@ -45,7 +45,7 @@ export default function OwnerDashboardPage() {
 
   return (
     <OwnerLayout
-      title="Bảng Điều Khiển Chủ Homestay"
+      title="Bảng Điều Khiển Chủ Khách sạn"
       subtitle="Theo dõi hiệu quả kinh doanh, đơn đặt phòng và tình trạng phòng trống"
       actions={
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
@@ -54,7 +54,7 @@ export default function OwnerDashboardPage() {
             className="button-primary"
             style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', textDecoration: 'none' }}
           >
-            <PlusCircle size={16} /> Thêm Homestay
+            <PlusCircle size={16} /> Thêm Khách sạn
           </Link>
           <button onClick={fetchStats} className="button-secondary" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
             <RefreshCw size={15} />
@@ -88,7 +88,7 @@ export default function OwnerDashboardPage() {
                 <Home size={24} />
               </div>
               <div className="stat-widget-content">
-                <span className="stat-widget-label">Homestay sở hữu</span>
+                <span className="stat-widget-label">Khách sạn sở hữu</span>
                 <span className="stat-widget-value">{stats.totalHomestays || 0}</span>
               </div>
             </div>
@@ -169,10 +169,10 @@ export default function OwnerDashboardPage() {
                 borderRadius: '14px',
                 padding: '1.75rem',
                 border: '1px solid #E8E2D7',
-                boxShadow: '0 2px 8px rgba(28, 59, 43, 0.04)'
+                boxShadow: '0 2px 8px rgba(2, 132, 199, 0.04)'
               }}
             >
-              <h3 style={{ fontSize: '1.15rem', color: '#1C3B2B', marginBottom: '0.5rem', fontWeight: 800 }}>
+              <h3 style={{ fontSize: '1.15rem', color: '#0284C7', marginBottom: '0.5rem', fontWeight: 800 }}>
                 📅 Quản Lý Lịch Phòng Trống
               </h3>
               <p style={{ fontSize: '0.9rem', color: '#5C6861', lineHeight: '1.5', marginBottom: '1.25rem' }}>
@@ -193,10 +193,10 @@ export default function OwnerDashboardPage() {
                 borderRadius: '14px',
                 padding: '1.75rem',
                 border: '1px solid #E8E2D7',
-                boxShadow: '0 2px 8px rgba(28, 59, 43, 0.04)'
+                boxShadow: '0 2px 8px rgba(2, 132, 199, 0.04)'
               }}
             >
-              <h3 style={{ fontSize: '1.15rem', color: '#1C3B2B', marginBottom: '0.5rem', fontWeight: 800 }}>
+              <h3 style={{ fontSize: '1.15rem', color: '#0284C7', marginBottom: '0.5rem', fontWeight: 800 }}>
                 📑 Xử Lý Đơn Đặt Phòng
               </h3>
               <p style={{ fontSize: '0.9rem', color: '#5C6861', lineHeight: '1.5', marginBottom: '1.25rem' }}>
@@ -217,10 +217,10 @@ export default function OwnerDashboardPage() {
                 borderRadius: '14px',
                 padding: '1.75rem',
                 border: '1px solid #E8E2D7',
-                boxShadow: '0 2px 8px rgba(28, 59, 43, 0.04)'
+                boxShadow: '0 2px 8px rgba(2, 132, 199, 0.04)'
               }}
             >
-              <h3 style={{ fontSize: '1.15rem', color: '#1C3B2B', marginBottom: '0.5rem', fontWeight: 800 }}>
+              <h3 style={{ fontSize: '1.15rem', color: '#0284C7', marginBottom: '0.5rem', fontWeight: 800 }}>
                 💳 Lịch Sử Giao Dịch
               </h3>
               <p style={{ fontSize: '0.9rem', color: '#5C6861', lineHeight: '1.5', marginBottom: '1.25rem' }}>

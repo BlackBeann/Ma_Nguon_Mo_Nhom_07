@@ -13,7 +13,7 @@ import { toast } from 'react-hot-toast'
 const API_URL = 'http://localhost:3000/api/homestays'
 const FAVORITES_API_URL = 'http://localhost:3000/api/auth/me/favorites'
 const FAVORITE_TOGGLE_API_URL = 'http://localhost:3000/api/homestays'
-const PLACEHOLDER_IMAGE = 'https://placehold.co/600x400/eee/ccc?text=Homestay'
+const PLACEHOLDER_IMAGE = 'https://placehold.co/600x400/eee/ccc?text=Khach-san'
 
 // Curated destinations with representative images and subtitles
 const TOP_DESTINATIONS = [
@@ -70,7 +70,7 @@ function HomePage() {
           }
         }
       } catch (err) {
-        setError('Không thể tải danh sách homestay. Vui lòng thử lại sau.')
+        setError('Không thể tải danh sách khách sạn. Vui lòng thử lại sau.')
       } finally {
         setLoading(false)
       }
@@ -102,7 +102,7 @@ function HomePage() {
         section.scrollIntoView({ behavior: 'smooth' })
       }
     } catch (err) {
-      setError('Lỗi khi tìm kiếm homestay.')
+      setError('Lỗi khi tìm kiếm khách sạn.')
     } finally {
       setLoading(false)
     }
@@ -152,7 +152,7 @@ function HomePage() {
     e.stopPropagation()
 
     if (!token) {
-      toast.error('Vui lòng đăng nhập để lưu homestay yêu thích.')
+      toast.error('Vui lòng đăng nhập để lưu khách sạn yêu thích.')
       navigate('/login')
       return
     }
@@ -223,7 +223,7 @@ function HomePage() {
           </h1>
 
           <p className="hero-subtitle">
-            Khám phá hơn 24+ homestay, villa biệt lập và khu nghỉ dưỡng sinh thái 
+            Khám phá hơn 24+ khách sạn, villa biệt lập và khu nghỉ dưỡng sinh thái
             được tuyển chọn kỹ lưỡng tại các điểm đến tuyệt đẹp khắp Việt Nam.
           </p>
 
@@ -295,7 +295,7 @@ function HomePage() {
               {/* Search Submit Button */}
               <button type="submit" className="hero-search-btn">
                 <Search size={20} />
-                <span>Tìm Homestay</span>
+                <span>Tìm Khách sạn</span>
               </button>
             </form>
           </div>
@@ -332,7 +332,7 @@ function HomePage() {
                   <img src={dest.image} alt={dest.name} className="dest-img" loading="lazy" />
                   <div className="dest-overlay" />
                   <div className="dest-content">
-                    <span className="dest-count">{dest.count} Homestay</span>
+                    <span className="dest-count">{dest.count} Khách sạn</span>
                     <h3 className="dest-name">{dest.name}</h3>
                     <p className="dest-title-sub">{dest.title}</p>
                   </div>
@@ -357,7 +357,7 @@ function HomePage() {
                 <ShieldCheck size={28} />
               </div>
               <h4 className="feature-title">Đã Kiểm Định Thực Tế</h4>
-              <p className="feature-desc">100% hình ảnh và tiện nghi được xác minh trực tiếp tại từng căn homestay, đảm bảo trải nghiệm đúng như cam kết.</p>
+              <p className="feature-desc">100% hình ảnh và tiện nghi được xác minh trực tiếp tại từng căn khách sạn, đảm bảo trải nghiệm đúng như cam kết.</p>
             </div>
 
             <div className="feature-card">
@@ -397,8 +397,8 @@ function HomePage() {
               <span className="section-tag">Bộ Sưu Tập Lưu Trú</span>
               <h2 className="section-title">
                 {selectedDestinationFilter === 'Tất cả' 
-                  ? 'Tất Cả Homestay Nổi Bật' 
-                  : `Homestay Tại ${selectedDestinationFilter}`}
+                  ? 'Tất Cả Khách Sạn Nổi Bật'
+                  : `Khách sạn Tại ${selectedDestinationFilter}`}
               </h2>
             </div>
             
@@ -415,7 +415,7 @@ function HomePage() {
           {loading && (
             <div className="loading-state-container">
               <div className="spinner" />
-              <p>Đang tìm kiếm homestay phù hợp cho bạn...</p>
+              <p>Đang tìm kiếm khách sạn phù hợp cho bạn...</p>
             </div>
           )}
 
@@ -429,10 +429,10 @@ function HomePage() {
           {!loading && !error && homestays.length === 0 && (
             <div className="empty-state-box">
               <Compass size={48} className="empty-icon" />
-              <h3>Không tìm thấy homestay phù hợp</h3>
+              <h3>Không tìm thấy khách sạn phù hợp</h3>
               <p>Hãy thử thay đổi từ khóa tìm kiếm, giảm bớt điều kiện lọc mức giá hoặc số lượng khách.</p>
               <button onClick={handleResetFilter} className="btn-reset-search">
-                Xem toàn bộ Homestay
+                Xem toàn bộ Khách sạn
               </button>
             </div>
           )}
@@ -607,10 +607,10 @@ function HomePage() {
           <div className="footer-brand-col">
             <div className="footer-brand">
               <Trees size={26} className="brand-tree-icon" />
-              <span className="brand-name">PTDA <span className="brand-accent">HOMESTAY</span></span>
+              <span className="brand-name">Hotelier</span>
             </div>
             <p className="footer-desc">
-              Hệ thống kết nối và đặt phòng homestay, villa nghỉ dưỡng sinh thái hàng đầu 
+              Hệ thống kết nối và đặt phòng khách sạn, villa nghỉ dưỡng sinh thái hàng đầu
               Việt Nam. Mang lại những kỳ nghỉ bình yên, gần gũi và trọn vẹn cảm xúc.
             </p>
             <div className="footer-contact-info">
@@ -624,12 +624,12 @@ function HomePage() {
           <div className="footer-links-col">
             <h4>Điểm Đến Yêu Thích</h4>
             <ul>
-              <li><button onClick={() => handleSelectDestination('Đà Lạt')}>Homestay Đà Lạt</button></li>
-              <li><button onClick={() => handleSelectDestination('Sa Pa')}>Homestay Sa Pa</button></li>
-              <li><button onClick={() => handleSelectDestination('Ninh Bình')}>Homestay Ninh Bình</button></li>
-              <li><button onClick={() => handleSelectDestination('Phú Quốc')}>Homestay Phú Quốc</button></li>
-              <li><button onClick={() => handleSelectDestination('Hà Nội')}>Homestay Hà Nội</button></li>
-              <li><button onClick={() => handleSelectDestination('Hội An')}>Homestay Hội An</button></li>
+              <li><button onClick={() => handleSelectDestination('Đà Lạt')}>Khách sạn Đà Lạt</button></li>
+              <li><button onClick={() => handleSelectDestination('Sa Pa')}>Khách sạn Sa Pa</button></li>
+              <li><button onClick={() => handleSelectDestination('Ninh Bình')}>Khách sạn Ninh Bình</button></li>
+              <li><button onClick={() => handleSelectDestination('Phú Quốc')}>Khách sạn Phú Quốc</button></li>
+              <li><button onClick={() => handleSelectDestination('Hà Nội')}>Khách sạn Hà Nội</button></li>
+              <li><button onClick={() => handleSelectDestination('Hội An')}>Khách sạn Hội An</button></li>
             </ul>
           </div>
 
@@ -638,7 +638,7 @@ function HomePage() {
             <h4>Dành Cho Khách Hàng</h4>
             <ul>
               <li><Link to="/my-bookings">Tra cứu đơn đặt phòng</Link></li>
-              <li><Link to="/my-favorites">Homestay đã lưu</Link></li>
+              <li><Link to="/my-favorites">Khách sạn đã lưu</Link></li>
               <li><Link to="/profile">Thông tin tài khoản</Link></li>
               <li><Link to="/my-complaints">Gửi phản hồi & Khiếu nại</Link></li>
               <li><a href="#destinations">Bản đồ điểm đến</a></li>
@@ -647,7 +647,7 @@ function HomePage() {
 
           {/* Owner & Host Portal */}
           <div className="footer-links-col">
-            <h4>Kênh Chủ Homestay</h4>
+            <h4>Kênh Chủ Khách sạn</h4>
             <ul>
               <li><Link to="/owner/login">Đăng nhập Kênh Chủ Nhà</Link></li>
               <li><Link to="/owner/register">Đăng ký tham gia hệ thống</Link></li>
@@ -660,7 +660,7 @@ function HomePage() {
 
         <div className="footer-bottom-bar">
           <div className="footer-bottom-inner">
-            <p>© 2026 PTDA Homestay. Nền tảng đặt phòng nghỉ dưỡng sinh thái Việt Nam.</p>
+            <p>© 2026 Hotelier. Nền tảng đặt phòng nghỉ dưỡng sinh thái Việt Nam.</p>
             <div className="footer-bottom-tags">
               <span>Chính sách bảo mật</span>
               <span>·</span>

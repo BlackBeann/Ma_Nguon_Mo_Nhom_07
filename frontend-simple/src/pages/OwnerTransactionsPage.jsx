@@ -127,7 +127,7 @@ export default function OwnerTransactionsPage() {
                 <th>Mã GD</th>
                 <th>Đơn Đặt</th>
                 <th>Khách hàng</th>
-                <th>Homestay</th>
+                <th>Khách sạn</th>
                 <th>Số tiền</th>
                 <th>Phương thức</th>
                 <th>Trạng thái</th>
@@ -144,7 +144,7 @@ export default function OwnerTransactionsPage() {
               ) : filteredTransactions.length > 0 ? (
                 filteredTransactions.map((t) => (
                   <tr key={t.MaGiaoDich}>
-                    <td style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '0.8rem', color: '#1C3B2B' }}>
+                    <td style={{ fontFamily: 'monospace', fontWeight: 700, fontSize: '0.8rem', color: '#0284C7' }}>
                       {t.MaGiaoDich}
                     </td>
                     <td style={{ fontWeight: 700 }}>#{t.DAT_PHONG?.MaDatPhong}</td>
@@ -153,7 +153,7 @@ export default function OwnerTransactionsPage() {
                       <div style={{ fontSize: '0.75rem', color: '#5C6861' }}>{t.DAT_PHONG?.NGUOI_DUNG?.SoDienThoai}</div>
                     </td>
                     <td style={{ maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      {t.DAT_PHONG?.CHI_TIET_DAT_PHONG?.[0]?.HOMESTAY?.TenHomestay || 'Homestay'}
+                      {t.DAT_PHONG?.CHI_TIET_DAT_PHONG?.[0]?.HOMESTAY?.TenHomestay || 'Khách sạn'}
                     </td>
                     <td style={{ fontWeight: 700, color: '#15803D' }}>
                       {parseFloat(t.SoTien).toLocaleString('vi-VN')} đ

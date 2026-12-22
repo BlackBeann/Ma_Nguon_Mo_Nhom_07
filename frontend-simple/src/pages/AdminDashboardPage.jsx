@@ -92,7 +92,7 @@ export default function AdminDashboardPage() {
                 <Building2 size={24} />
               </div>
               <div className="stat-widget-content">
-                <span className="stat-widget-label">Chủ homestay đối tác</span>
+                <span className="stat-widget-label">Chủ khách sạn đối tác</span>
                 <span className="stat-widget-value">{stats.totalOwners || 0}</span>
               </div>
             </div>
@@ -102,7 +102,7 @@ export default function AdminDashboardPage() {
                 <Home size={24} />
               </div>
               <div className="stat-widget-content">
-                <span className="stat-widget-label">Tổng số Homestay</span>
+                <span className="stat-widget-label">Tổng số Khách sạn</span>
                 <span className="stat-widget-value">{stats.totalHomestays || 0}</span>
               </div>
             </div>
@@ -125,7 +125,7 @@ export default function AdminDashboardPage() {
                 <Clock size={24} />
               </div>
               <div className="stat-widget-content">
-                <span className="stat-widget-label">Homestay chờ duyệt</span>
+                <span className="stat-widget-label">Khách sạn chờ duyệt</span>
                 <span className="stat-widget-value" style={{ color: stats.pendingHomestays > 0 ? '#B45309' : '#0F172A' }}>
                   {stats.pendingHomestays || 0}
                 </span>
@@ -172,7 +172,7 @@ export default function AdminDashboardPage() {
                     <tr>
                       <th>Mã</th>
                       <th>Khách hàng</th>
-                      <th>Homestay</th>
+                      <th>Khách sạn</th>
                       <th>Số tiền</th>
                       <th>Trạng thái</th>
                     </tr>
@@ -184,7 +184,7 @@ export default function AdminDashboardPage() {
                           <td style={{ fontWeight: 700 }}>#{b.MaDatPhong}</td>
                           <td>{b.NGUOI_DUNG?.HoTen || 'N/A'}</td>
                           <td style={{ maxWidth: '140px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                            {b.CHI_TIET_DAT_PHONG?.[0]?.HOMESTAY?.TenHomestay || 'Homestay'}
+                            {b.CHI_TIET_DAT_PHONG?.[0]?.HOMESTAY?.TenHomestay || 'Khách sạn'}
                           </td>
                           <td style={{ fontWeight: 600 }}>{parseFloat(b.Gia).toLocaleString('vi-VN')} đ</td>
                           <td>

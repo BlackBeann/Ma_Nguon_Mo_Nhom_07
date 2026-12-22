@@ -16,7 +16,7 @@ import { toast } from 'react-hot-toast'
 // --- API URLs ---
 const FAVORITES_API_URL = 'http://localhost:3000/api/auth/me/favorites'
 const FAVORITE_TOGGLE_API_URL = 'http://localhost:3000/api/homestays'
-const PLACEHOLDER_IMAGE = 'https://placehold.co/600x400/eee/ccc?text=Homestay'
+const PLACEHOLDER_IMAGE = 'https://placehold.co/600x400/eee/ccc?text=Khach-san'
 
 function HomestayDetailPage() {
   const { id } = useParams() 
@@ -111,7 +111,7 @@ function HomestayDetailPage() {
           }
         }
       } catch (err) {
-        setError('Không thể tải chi tiết homestay.')
+        setError('Không thể tải chi tiết khách sạn.')
       } finally {
         setLoading(false) 
       }
@@ -313,7 +313,7 @@ function HomestayDetailPage() {
       <Header />
       <div className="detail-loading-box">
         <div className="spinner" />
-        <p>Đang nạp thông tin chi tiết homestay...</p>
+        <p>Đang nạp thông tin chi tiết khách sạn...</p>
       </div>
     </div>
   )
@@ -323,7 +323,7 @@ function HomestayDetailPage() {
       <Header />
       <div className="detail-error-box">
         <AlertCircle size={40} className="error-icon" />
-        <h3>{error || 'Không tìm thấy homestay này'}</h3>
+        <h3>{error || 'Không tìm thấy khách sạn này'}</h3>
         <Link to="/" className="btn-back-home">Quay lại trang chủ</Link>
       </div>
     </div>
@@ -374,7 +374,7 @@ function HomestayDetailPage() {
           <div className="detail-breadcrumbs">
             <Link to="/">Trang chủ</Link>
             <span>/</span>
-            <span>Homestay</span>
+            <span>Khách sạn</span>
             <span>/</span>
             <span className="current">{homestay.TenHomestay}</span>
           </div>
@@ -457,7 +457,7 @@ function HomestayDetailPage() {
                 <User size={28} />
               </div>
               <div className="host-meta-box">
-                <h3>Chủ nhà: {homestay.CHU_HOMESTAY?.HoTen || 'Chủ Homestay Xác Minh'}</h3>
+                <h3>Chủ nhà: {homestay.CHU_HOMESTAY?.HoTen || 'Chủ Khách sạn Xác Minh'}</h3>
                 <p className="host-sub">
                   <ShieldCheck size={16} className="verified-icon" />
                   Đã xác minh danh tính · Chủ nhà phản hồi nhanh trong 1 giờ
@@ -499,7 +499,7 @@ function HomestayDetailPage() {
                 {homestay.MoTa ? (
                   <p>{homestay.MoTa}</p>
                 ) : (
-                  <p>Homestay cao cấp được thiết kế tinh tế, đầy đủ tiện nghi sinh hoạt và nghỉ dưỡng, mang đến kỳ nghỉ hoàn hảo cho bạn và người thân.</p>
+                  <p>Khách sạn cao cấp được thiết kế tinh tế, đầy đủ tiện nghi sinh hoạt và nghỉ dưỡng, mang đến kỳ nghỉ hoàn hảo cho bạn và người thân.</p>
                 )}
               </div>
             </section>
@@ -611,7 +611,7 @@ function HomestayDetailPage() {
                       </div>
 
                       <div className="review-textarea-group">
-                        <label htmlFor="review-comment-input">Cảm nhận của bạn về homestay:</label>
+                        <label htmlFor="review-comment-input">Cảm nhận của bạn về khách sạn:</label>
                         <textarea
                           id="review-comment-input"
                           rows="3"
@@ -640,7 +640,7 @@ function HomestayDetailPage() {
                     <strong style={{ color: '#1e293b', display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '4px' }}>
                       🔒 Đánh giá được bảo vệ & xác thực
                     </strong>
-                    <span>{canReviewReason || 'Chỉ những khách hàng đã thực sự đặt phòng và hoàn thành kỳ nghỉ (trạng thái Đã hoàn thành) tại homestay này mới có thể viết đánh giá.'}</span>
+                    <span>{canReviewReason || 'Chỉ những khách hàng đã thực sự đặt phòng và hoàn thành kỳ nghỉ (trạng thái Đã hoàn thành) tại khách sạn này mới có thể viết đánh giá.'}</span>
                   </div>
                 )
               )}

@@ -47,7 +47,7 @@ export default function OwnerHomestaysPage() {
       setMyHomestays(homestaysResponse.data.data || []);
       setRequests(requestsResponse.data.data || []);
     } catch {
-      toast.error('Không thể tải danh sách homestay và yêu cầu kiểm duyệt.');
+      toast.error('Không thể tải danh sách khách sạn và yêu cầu kiểm duyệt.');
     } finally {
       setLoading(false);
     }
@@ -72,23 +72,23 @@ export default function OwnerHomestaysPage() {
   );
 
   const handleDeleteHomestay = async (homestayId) => {
-    if (!window.confirm('Bạn có chắc chắn muốn lưu trữ homestay này?')) return;
+    if (!window.confirm('Bạn có chắc chắn muốn lưu trữ khách sạn này?')) return;
     try {
       await axios.delete(`${HOMESTAY_API_URL}/${homestayId}`, {
         headers: { Authorization: `Bearer ${token}` },
       });
-      toast.success('Đã lưu trữ homestay.');
+      toast.success('Đã lưu trữ khách sạn.');
       await fetchData();
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Lưu trữ homestay thất bại.');
+      toast.error(error.response?.data?.message || 'Lưu trữ khách sạn thất bại.');
     }
   };
 
   const handleDeleteRejectedRequest = async (request) => {
     const keepsPublishedHome = request.HOMESTAY?.TrangThaiDuyet === 'DaDuyet';
     const confirmation = keepsPublishedHome
-      ? 'Xóa bản đề xuất bị từ chối? Homestay đã duyệt và đang hiển thị với khách sẽ được giữ nguyên.'
-      : 'Xóa homestay đã bị từ chối khỏi danh sách của bạn?';
+      ? 'Xóa bản đề xuất bị từ chối? Khách sạn đã duyệt và đang hiển thị với khách sẽ được giữ nguyên.'
+      : 'Xóa khách sạn đã bị từ chối khỏi danh sách của bạn?';
     if (!window.confirm(confirmation)) return;
 
     setDeletingRequestId(request.MaYeuCau);
@@ -116,27 +116,27 @@ export default function OwnerHomestaysPage() {
     <div style={{ display: 'flex', gap: '0.65rem', overflowX: 'auto', padding: '0.25rem 0 0.5rem' }}>
       {images.length ? images.map((image, index) => {
         const path = typeof image === 'string' ? image : image.HinhAnh;
-        return <img key={`${path}-${index}`} src={getImageUrl(path)} alt={`Ảnh homestay ${index + 1}`} style={{ width: 110, height: 78, objectFit: 'cover', borderRadius: 8, flexShrink: 0, border: '1px solid #E8E2D7' }} />;
+        return <img key={`${path}-${index}`} src={getImageUrl(path)} alt={`Ảnh khách sạn ${index + 1}`} style={{ width: 110, height: 78, objectFit: 'cover', borderRadius: 8, flexShrink: 0, border: '1px solid #E8E2D7' }} />;
       }) : <span style={{ color: '#8F9D95', fontStyle: 'italic', fontSize: '0.85rem' }}>Chưa có ảnh.</span>}
     </div>
   );
 
   return (
     <OwnerLayout
-      title="Homestay Của Tôi"
+      title="Khách sạn Của Tôi"
       subtitle={activeView === 'managed'
-        ? 'Danh sách homestay đã được duyệt và đang quản lý'
-        : 'Theo dõi các homestay đang chờ duyệt hoặc cần chỉnh sửa sau khi bị từ chối'}
+        ? 'Danh sách khách sạn đã được duyệt và đang quản lý'
+        : 'Theo dõi các khách sạn đang chờ duyệt hoặc cần chỉnh sửa sau khi bị từ chối'}
       actions={
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', flexWrap: 'wrap' }}>
           <button className="button-primary" onClick={() => setIsCreateModalOpen(true)} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-            <PlusCircle size={16} /> Thêm Homestay Mới
+            <PlusCircle size={16} /> Thêm Khách sạn Mới
           </button>
           <button
             onClick={() => setActiveView((view) => view === 'requests' ? 'managed' : 'requests')}
             className="button-secondary"
             aria-pressed={activeView === 'requests'}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', borderColor: activeView === 'requests' ? '#1C3B2B' : undefined }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', borderColor: activeView === 'requests' ? '#0284C7' : undefined }}
           >
             {activeView === 'requests' ? (
               <><ArrowLeft size={15} /> Quay lại</>
@@ -151,14 +151,14 @@ export default function OwnerHomestaysPage() {
       }
     >
       {loading ? (
-        <div style={{ textAlign: 'center', padding: '3rem', color: '#5C6861' }}>Đang tải dữ liệu homestay...</div>
+        <div style={{ textAlign: 'center', padding: '3rem', color: '#5C6861' }}>Đang tải dữ liệu khách sạn...</div>
       ) : (
         <>
           {activeView === 'requests' && (
           <section style={{ marginBottom: '2rem' }}>
-            <h2 style={{ color: '#1C3B2B', fontSize: '1.15rem', marginBottom: '1rem' }}>Yêu cầu kiểm duyệt ({actionableRequests.length})</h2>
+            <h2 style={{ color: '#0284C7', fontSize: '1.15rem', marginBottom: '1rem' }}>Yêu cầu kiểm duyệt ({actionableRequests.length})</h2>
             {actionableRequests.length === 0 ? (
-              <div className="data-table-card" style={{ padding: '1.5rem', color: '#5C6861' }}>Hiện không có homestay nào chờ duyệt hoặc cần xử lý lại.</div>
+              <div className="data-table-card" style={{ padding: '1.5rem', color: '#5C6861' }}>Hiện không có khách sạn nào chờ duyệt hoặc cần xử lý lại.</div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                 {actionableRequests.map((request) => {
@@ -170,7 +170,7 @@ export default function OwnerHomestaysPage() {
                       <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
-                            <h3 style={{ margin: 0, color: '#1C3B2B' }}>{data.tenHomestay || 'Homestay'}</h3>
+                            <h3 style={{ margin: 0, color: '#0284C7' }}>{data.tenHomestay || 'Khách sạn'}</h3>
                             <span className={`status-pill ${isPending ? 'warning' : isRejected ? 'danger' : 'success'}`}>{statusLabel[request.TrangThai] || request.TrangThai}</span>
                             <span style={{ color: '#64748B', fontSize: '0.85rem' }}>{request.LoaiYeuCau === 'TaoMoi' ? 'Tạo mới' : 'Cập nhật'} · Yêu cầu #{request.MaYeuCau}</span>
                           </div>
@@ -184,7 +184,7 @@ export default function OwnerHomestaysPage() {
                               <RotateCcw size={15} /> Chỉnh sửa và gửi lại
                             </button>
                             <button className="button-danger" onClick={() => handleDeleteRejectedRequest(request)} disabled={deletingRequestId === request.MaYeuCau} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                              <Trash2 size={15} /> {deletingRequestId === request.MaYeuCau ? 'Đang xóa...' : request.HOMESTAY?.TrangThaiDuyet === 'DaDuyet' ? 'Xóa yêu cầu' : 'Xóa homestay'}
+                              <Trash2 size={15} /> {deletingRequestId === request.MaYeuCau ? 'Đang xóa...' : request.HOMESTAY?.TrangThaiDuyet === 'DaDuyet' ? 'Xóa yêu cầu' : 'Xóa khách sạn'}
                             </button>
                           </div>
                         )}
@@ -206,22 +206,22 @@ export default function OwnerHomestaysPage() {
 
           {activeView === 'managed' && (
           <section>
-            <h2 style={{ color: '#1C3B2B', fontSize: '1.15rem', marginBottom: '1rem' }}>Homestay đang quản lý ({myHomestays.length})</h2>
+            <h2 style={{ color: '#0284C7', fontSize: '1.15rem', marginBottom: '1rem' }}>Khách sạn đang quản lý ({myHomestays.length})</h2>
             {myHomestays.length === 0 ? (
               <div className="data-table-card" style={{ padding: '2rem', textAlign: 'center' }}>
-                <h3 style={{ color: '#1C3B2B', marginBottom: '0.5rem' }}>Chưa có homestay được duyệt</h3>
-                <p style={{ color: '#5C6861', marginBottom: '1.5rem' }}>Homestay mới sẽ xuất hiện trong mục Yêu cầu kiểm duyệt sau khi gửi.</p>
-                <button className="button-primary" onClick={() => setIsCreateModalOpen(true)}><PlusCircle size={16} /> Đăng Homestay Ngay</button>
+                <h3 style={{ color: '#0284C7', marginBottom: '0.5rem' }}>Chưa có khách sạn được duyệt</h3>
+                <p style={{ color: '#5C6861', marginBottom: '1.5rem' }}>Khách sạn mới sẽ xuất hiện trong mục Yêu cầu kiểm duyệt sau khi gửi.</p>
+                <button className="button-primary" onClick={() => setIsCreateModalOpen(true)}><PlusCircle size={16} /> Đăng Khách sạn Ngay</button>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
                 {myHomestays.map((homestay) => {
                   const hasPendingRequest = pendingHomeIds.has(homestay.MaHomestay);
                   return (
-                    <article key={homestay.MaHomestay} style={{ background: '#FFF', border: '1px solid #E8E2D7', borderRadius: 16, padding: '1.5rem', boxShadow: '0 2px 10px rgba(28, 59, 43, 0.04)' }}>
+                    <article key={homestay.MaHomestay} style={{ background: '#FFF', border: '1px solid #E8E2D7', borderRadius: 16, padding: '1.5rem', boxShadow: '0 2px 10px rgba(2, 132, 199, 0.04)' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem' }}>
                         <div>
-                          <h3 style={{ margin: 0, color: '#1C3B2B', fontSize: '1.2rem' }}>{homestay.TenHomestay}</h3>
+                          <h3 style={{ margin: 0, color: '#0284C7', fontSize: '1.2rem' }}>{homestay.TenHomestay}</h3>
                           <div style={{ color: '#5C6861', marginTop: '0.35rem' }}>
                             📍 {homestay.DiaDiem} · {homestay.SoKhachToiDa} khách · <strong style={{ color: '#15803D' }}>{Number(homestay.Gia).toLocaleString('vi-VN')} đ/đêm</strong>
                           </div>
@@ -233,7 +233,7 @@ export default function OwnerHomestaysPage() {
                         </div>
                       </div>
                       <div style={{ marginTop: '1rem', paddingTop: '0.85rem', borderTop: '1px solid #F0ECE4' }}>
-                        <strong style={{ color: '#1C3B2B', fontSize: '0.88rem' }}>Ảnh đang công khai ({homestay.HINH_ANH?.length || 0})</strong>
+                        <strong style={{ color: '#0284C7', fontSize: '0.88rem' }}>Ảnh đang công khai ({homestay.HINH_ANH?.length || 0})</strong>
                         {renderImageStrip(homestay.HINH_ANH || [])}
                       </div>
                     </article>

@@ -47,7 +47,7 @@ export default function AdminOwnersPage() {
 
     const newStatus = !currentStatus;
     const actionText = newStatus ? 'mở khóa' : 'khóa';
-    if (!window.confirm(`Bạn có chắc muốn ${actionText} đối tác chủ homestay #${ownerId}?`)) {
+    if (!window.confirm(`Bạn có chắc muốn ${actionText} đối tác chủ khách sạn #${ownerId}?`)) {
       return;
     }
 
@@ -76,7 +76,7 @@ export default function AdminOwnersPage() {
     const newRole = currentRole === 'admin' ? 'chu_homestay' : 'admin';
     const confirmMsg = newRole === 'admin' 
       ? `Thăng cấp tài khoản #${ownerId} thành Quản trị viên (Admin)?`
-      : `Hạ quyền tài khoản #${ownerId} về Chủ homestay thông thường?`;
+      : `Hạ quyền tài khoản #${ownerId} về Chủ khách sạn thông thường?`;
 
     if (!window.confirm(confirmMsg)) return;
 
@@ -108,8 +108,8 @@ export default function AdminOwnersPage() {
 
   return (
     <AdminLayout
-      title="Quản Lý Chủ Homestay"
-      subtitle="Danh sách các đối tác cho thuê homestay và phân quyền quản trị hệ thống"
+      title="Quản Lý Chủ Khách sạn"
+      subtitle="Danh sách các đối tác cho thuê khách sạn và phân quyền quản trị hệ thống"
       actions={
         <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
           <div className="search-input-box">
@@ -165,7 +165,7 @@ export default function AdminOwnersPage() {
                     <td>
                       <span className={`status-pill ${owner.Quyen === 'admin' ? 'info' : 'neutral'}`}>
                         {owner.Quyen === 'admin' ? <Shield size={13} /> : null}
-                        {owner.Quyen === 'admin' ? 'Admin' : 'Chủ Homestay'}
+                        {owner.Quyen === 'admin' ? 'Admin' : 'Chủ Khách sạn'}
                       </span>
                     </td>
                     <td>
@@ -201,7 +201,7 @@ export default function AdminOwnersPage() {
               ) : (
                 <tr>
                   <td colSpan="8" style={{ textAlign: 'center', padding: '2rem', color: '#94A3B8' }}>
-                    Không tìm thấy chủ homestay nào.
+                    Không tìm thấy chủ khách sạn nào.
                   </td>
                 </tr>
               )}

@@ -7,9 +7,9 @@
   padding: 2.5rem 1.5rem;
   background: linear-gradient(
     180deg,
-    rgba(18, 38, 27, 0.75) 0%,
-    rgba(18, 38, 27, 0.88) 100%
-  ), url('http://localhost:3000/uploads/hs_04_01_exterior.jpg');
+    rgba(3, 37, 65, 0.75) 0%,
+    rgba(3, 37, 65, 0.88) 100%
+  ), url('/anh_bia.jpg');
   background-size: cover;
   background-position: center;
 }
@@ -83,7 +83,7 @@
 .form-group textarea:focus {
   border-color: var(--primary);
   background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(28, 59, 43, 0.12);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
 }
 
 .auth-form button[type="submit"],
@@ -97,7 +97,7 @@
   cursor: pointer;
   font-size: 0.98rem;
   font-weight: 700;
-  box-shadow: 0 6px 18px rgba(28, 59, 43, 0.25);
+  box-shadow: 0 6px 18px rgba(2, 132, 199, 0.25);
   transition: all var(--transition-fast);
   margin-top: 0.5rem;
 }
@@ -105,7 +105,7 @@
 .auth-form button[type="submit"]:hover:not(:disabled),
 .button-primary:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(28, 59, 43, 0.35);
+  box-shadow: 0 8px 24px rgba(2, 132, 199, 0.35);
   background: var(--primary-light);
 }
 

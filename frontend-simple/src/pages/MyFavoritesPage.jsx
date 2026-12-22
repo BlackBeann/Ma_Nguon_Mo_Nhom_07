@@ -9,7 +9,7 @@ const API_URL = 'http://localhost:3000/api/auth/me/favorites'
 
 // Hàm trợ giúp lấy URL ảnh
 const getImageUrl = (imagePath) => {
-  if (!imagePath) return 'https://placehold.co/600x400/eee/ccc?text=Homestay';
+  if (!imagePath) return 'https://placehold.co/600x400/eee/ccc?text=Khach-san';
   if (imagePath.startsWith('http')) return imagePath;
   return `http://localhost:3000/${imagePath}`;
 }
@@ -56,7 +56,7 @@ function MyFavoritesPage() {
         <h2>Danh sách Yêu thích của bạn</h2>
 
         {favorites.length === 0 && !loading && (
-            <p>Bạn chưa có homestay yêu thích nào.</p>
+            <p>Bạn chưa có khách sạn yêu thích nào.</p>
         )}
 
         {/* Dùng lại layout grid của trang chủ */}
